@@ -1,0 +1,6 @@
+src/
+build.mjs
+package.json
+package-lock.json
+node_modules/
+_docs/
