@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" font-family="Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1419"/>
+      <stop offset="100%" stop-color="#171d24"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="880" height="340" rx="16" fill="url(#bg)"/>
+  <text x="440" y="34" text-anchor="middle" fill="#e6be6a" font-size="16" font-weight="700">LumiMeter — Live Farm Meter Overview</text>
+
+  <!-- Floating Farm Meter Card -->
+  <g filter="url(#shadow)" transform="translate(275, 58)">
+    <rect width="330" height="248" rx="12" fill="#13110e" fill-opacity="0.95" stroke="#4a3e2c" stroke-width="1.5"/>
+
+    <!-- Header -->
+    <text x="16" y="28" fill="#e6be6a" font-size="15" font-weight="700">Farm meter</text>
+    <text x="208" y="28" text-anchor="end" fill="#ffffff" font-size="14" font-weight="700">5:49</text>
+    <rect x="220" y="13" width="46" height="20" rx="5" fill="#2a241c" stroke="#514430" stroke-width="1"/>
+    <text x="243" y="27" text-anchor="middle" fill="#d8cfc0" font-size="11" font-weight="600">Reset</text>
+    <rect x="274" y="13" width="22" height="20" rx="5" fill="#2a241c" stroke="#514430" stroke-width="1"/>
+    <text x="285" y="27" text-anchor="middle" fill="#d8cfc0" font-size="12" font-weight="700">−</text>
+    <text x="312" y="27" text-anchor="middle" fill="#9a9184" font-size="12">⋮</text>
+
+    <!-- Amber 1-Click Update Banner -->
+    <rect x="14" y="42" width="302" height="24" rx="6" fill="#3a2c10" stroke="#c9972e" stroke-width="1"/>
+    <text x="165" y="58" text-anchor="middle" fill="#f7d57c" font-size="11.5" font-weight="700">Update v1.1.0 available — Tap to update</text>
+
+    <!-- Main 4 Stat Rows -->
+    <!-- Silver -->
+    <text x="20" y="92" fill="#9fd3e8" font-size="13">◆</text>
+    <text x="42" y="92" fill="#e8e1d5" font-size="13" font-weight="600">Silver</text>
+    <text x="224" y="92" text-anchor="end" fill="#ffffff" font-size="13" font-weight="700">+27,000</text>
+    <text x="314" y="92" text-anchor="end" fill="#ffffff" font-size="13" font-weight="700">4,633 <tspan fill="#9a9184" font-size="10.5" font-weight="500">/min</tspan></text>
+
+    <!-- EXP -->
+    <text x="20" y="116" fill="#f5c542" font-size="13">★</text>
+    <text x="42" y="116" fill="#e8e1d5" font-size="13" font-weight="600">EXP</text>
+    <text x="224" y="116" text-anchor="end" fill="#f5c542" font-size="13" font-weight="700">40.72M <tspan fill="#b5ab9c" font-size="10" font-weight="500">+0.42%</tspan></text>
+    <text x="314" y="116" text-anchor="end" fill="#f5c542" font-size="13" font-weight="700">6.99M <tspan fill="#9a9184" font-size="10.5" font-weight="500">/min</tspan></text>
+
+    <!-- Damage -->
+    <text x="19" y="140" fill="#e6a35c" font-size="13">⚔</text>
+    <text x="42" y="140" fill="#e8e1d5" font-size="13" font-weight="600">Damage</text>
+    <text x="224" y="140" text-anchor="end" fill="#6ee798" font-size="13" font-weight="700">365.45M</text>
+    <text x="314" y="140" text-anchor="end" fill="#6ee798" font-size="13" font-weight="700">1.05M <tspan fill="#9a9184" font-size="10.5" font-weight="500">/s</tspan></text>
+
+    <!-- Kills -->
+    <text x="19" y="164" fill="#e8eef5" font-size="13">☠</text>
+    <text x="42" y="164" fill="#e8e1d5" font-size="13" font-weight="600">Kills</text>
+    <text x="224" y="164" text-anchor="end" fill="#b58cff" font-size="13" font-weight="700">1,844</text>
+    <text x="314" y="164" text-anchor="end" fill="#b58cff" font-size="13" font-weight="700">316.4 <tspan fill="#9a9184" font-size="10.5" font-weight="500">/min</tspan></text>
+
+    <!-- Divider -->
+    <line x1="16" y1="178" x2="314" y2="178" stroke="#ffffff" stroke-opacity="0.1"/>
+
+    <!-- Sub Stats -->
+    <text x="16" y="198" fill="#9e9588" font-size="11.5">Job EXP/min</text>
+    <text x="150" y="198" text-anchor="end" fill="#ffffff" font-size="11.5" font-weight="700">0</text>
+    <text x="172" y="198" fill="#9e9588" font-size="11.5">Critical</text>
+    <text x="314" y="198" text-anchor="end" fill="#ffffff" font-size="11.5" font-weight="700">66%</text>
+
+    <text x="16" y="218" fill="#9e9588" font-size="11.5">DPS, last 10 s</text>
+    <text x="150" y="218" text-anchor="end" fill="#ffffff" font-size="11.5" font-weight="700">1.10M</text>
+    <text x="172" y="218" fill="#9e9588" font-size="11.5">Biggest hit</text>
+    <text x="314" y="218" text-anchor="end" fill="#ffffff" font-size="11.5" font-weight="700">539.8K</text>
+
+    <text x="16" y="238" fill="#9e9588" font-size="11.5">Next level in</text>
+    <text x="314" y="238" text-anchor="end" fill="#f5c542" font-size="11.5" font-weight="700">18 h 1 min</text>
+
+    <!-- Resize Handle -->
+    <text x="321" y="242" text-anchor="end" fill="#c9972e" font-size="11">◢</text>
+  </g>
+
+  <!-- Callout 1: Drag to Move (Top Left) -->
+  <line x1="210" y1="82" x2="275" y2="82" stroke="#e6be6a" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="275" cy="82" r="3.5" fill="#e6be6a"/>
+  <rect x="24" y="62" width="186" height="40" rx="8" fill="#1e252e" stroke="#4a3e2c" stroke-width="1"/>
+  <circle cx="42" cy="82" r="10" fill="#e6be6a"/>
+  <text x="42" y="86" text-anchor="middle" fill="#13110e" font-size="11" font-weight="800">1</text>
+  <text x="60" y="79" fill="#f0ebe2" font-size="12" font-weight="700">Drag to move</text>
+  <text x="60" y="94" fill="#9aa5b1" font-size="10.5">Works on PC &amp; Phone</text>
+
+  <!-- Callout 3: Farming Silver Only (Mid Left) -->
+  <line x1="210" y1="150" x2="275" y2="150" stroke="#9fd3e8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="275" cy="150" r="3.5" fill="#9fd3e8"/>
+  <rect x="24" y="122" width="186" height="58" rx="8" fill="#1e252e" stroke="#2f4a56" stroke-width="1"/>
+  <circle cx="42" cy="144" r="10" fill="#9fd3e8"/>
+  <text x="42" y="148" text-anchor="middle" fill="#13110e" font-size="11" font-weight="800">3</text>
+  <text x="60" y="141" fill="#f0ebe2" font-size="12" font-weight="700">Farming Silver only</text>
+  <text x="60" y="156" fill="#9aa5b1" font-size="10">ETC +20% · Gear 100</text>
+  <text x="60" y="170" fill="#9aa5b1" font-size="10">Box 150 · Card 20K / 24h avg</text>
+
+  <!-- Callout 4: Live Combat Stats (Bottom Left) -->
+  <line x1="210" y1="258" x2="275" y2="258" stroke="#6ee798" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="275" cy="258" r="3.5" fill="#6ee798"/>
+  <rect x="24" y="232" width="186" height="52" rx="8" fill="#1e252e" stroke="#2b5239" stroke-width="1"/>
+  <circle cx="42" cy="254" r="10" fill="#6ee798"/>
+  <text x="42" y="258" text-anchor="middle" fill="#13110e" font-size="11" font-weight="800">4</text>
+  <text x="60" y="251" fill="#f0ebe2" font-size="12" font-weight="700">Live combat &amp; ETA</text>
+  <text x="60" y="266" fill="#9aa5b1" font-size="10">Crit %, DPS 10s, Biggest hit</text>
+  <text x="60" y="278" fill="#9aa5b1" font-size="10">&amp; Next level countdown</text>
+
+  <!-- Callout 2: 1-Click Update Alert (Top Right) -->
+  <line x1="605" y1="112" x2="670" y2="112" stroke="#f7d57c" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="605" cy="112" r="3.5" fill="#f7d57c"/>
+  <rect x="670" y="84" width="186" height="56" rx="8" fill="#1e252e" stroke="#6b5520" stroke-width="1"/>
+  <circle cx="688" cy="106" r="10" fill="#f7d57c"/>
+  <text x="688" y="110" text-anchor="middle" fill="#13110e" font-size="11" font-weight="800">2</text>
+  <text x="706" y="103" fill="#f0ebe2" font-size="12" font-weight="700">1-Click Update</text>
+  <text x="706" y="118" fill="#9aa5b1" font-size="10">Shows amber alert when</text>
+  <text x="706" y="131" fill="#9aa5b1" font-size="10">a new version arrives</text>
+
+  <!-- Callout 5: Resize Corner (Bottom Right) -->
+  <line x1="605" y1="298" x2="670" y2="298" stroke="#c9972e" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="605" cy="298" r="3.5" fill="#c9972e"/>
+  <rect x="670" y="274" width="186" height="46" rx="8" fill="#1e252e" stroke="#4a3e2c" stroke-width="1"/>
+  <circle cx="688" cy="297" r="10" fill="#c9972e"/>
+  <text x="688" y="301" text-anchor="middle" fill="#13110e" font-size="11" font-weight="800">5</text>
+  <text x="706" y="293" fill="#f0ebe2" font-size="12" font-weight="700">Resize corner</text>
+  <text x="706" y="308" fill="#9aa5b1" font-size="10">Stays inside screen bounds</text>
+</svg>

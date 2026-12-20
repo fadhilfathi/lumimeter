@@ -1,94 +1,137 @@
 <a id="lumimeter"></a>
+
+<div align="center">
+
 # LumiMeter
+
+[![Version](https://img.shields.io/badge/Version-1.0.0-e6be6a?style=for-the-badge)](https://github.com/fadhilfathi/lumimeter/releases/tag/v1.0.0)
+[![Platforms](https://img.shields.io/badge/Devices-PC_%26_Phone-4a90d9?style=for-the-badge)](#english)
+[![Install](https://img.shields.io/badge/Install-1--Click_Install-2ea44f?style=for-the-badge)](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)
 
 **English** · [Bahasa Indonesia](#indonesia) · [ภาษาไทย](#thai) · [中文](#chinese)
 
 Live Farm meter overlay for **Lumivara Online** — works on **PC & Phone browsers**, with **1-click updates**.
+
+<br>
+
+![LumiMeter Live Demo](assets/demo.gif)
+
+[Watch full HD video (MP4)](assets/demo.mp4)
+
+<br>
+
+![LumiMeter Overview](assets/lumimeter-preview.svg)
+
+</div>
 
 ---
 
 <a id="english"></a>
 ## English
 
-**LumiMeter** is a small floating farm meter for **Lumivara Online**. It shows your farming speed and earnings live while you play, right inside your browser—no downloads outside your browser and no complicated setup.
+**LumiMeter** is a small floating farm meter for **Lumivara Online**. It shows your farming speed and earnings live while you play, right inside your browser — no extra apps and no complicated setup.
 
----
+### 1. What Each Line Shows
 
-### 1. What LumiMeter Shows
-
-Once you open the game, the Farm meter appears automatically and tracks:
-
-- **Timer** — how long your current farming session has been running
-- **Reset** button — clears all numbers back to zero whenever you want a fresh run
-- **Collapse** button — folds the meter into a tiny bar so it stays out of your way
-- **Silver** & **Silver/min** — total estimated Silver earned and your rate per minute
-- **EXP** & **EXP/min** & **%** — experience gained, experience per minute, and progress percentage
-- **Damage** & **DPS** — total damage dealt and average damage per second
-- **Kills** & **Kills/min** — monsters defeated and your kills per minute
-- **Job EXP/min** — Job experience earned per minute
-- **Critical %** — how often your attacks land as critical hits
-- **DPS (last 10 s)** — your recent damage speed over the last 10 seconds
-- **Biggest hit** — the highest single hit you landed in this session
-- **Next level ETA** — estimated time left until you level up at your current pace
-
----
+| Metric | Example | What It Means |
+| :--- | :---: | :--- |
+| **Timer** | `5:49` | How long your current farming run has been going |
+| **Reset** | `Reset` | Clears all numbers back to zero for a fresh run |
+| **Collapse** | `−` | Folds the box into a tiny bar so it stays out of the way |
+| **Silver** | `+27,000` / `4,633 /min` | Total estimated farming Silver and rate per minute |
+| **EXP** | `40.72M +0.42%` / `6.99M /min` | Experience gained, level progress %, and speed per minute |
+| **Damage** | `365.45M` / `1.05M /s` | Total damage dealt and average damage per second |
+| **Kills** | `1,844` / `316.4 /min` | Monsters defeated and kills per minute |
+| **Job EXP/min** | `0` | Job experience earned per minute |
+| **Critical** | `66%` | How often your attacks land as critical hits |
+| **DPS, last 10 s** | `1.10M` | Your recent damage speed over the last 10 seconds |
+| **Biggest hit** | `539.8K` | The strongest single hit you landed in this run |
+| **Next level in** | `18 h 1 min` | Estimated time until you level up at your current pace |
 
 ### 2. How Silver Is Counted
 
-LumiMeter estimates your Silver in a fair, simple way:
+| Source | Counted? | Value Used |
+| :--- | :---: | :--- |
+| **Monster materials (ETC)** | ✅ Yes | Merchant sell price **+ 20% bonus** |
+| **Equipment drops** | ✅ Yes | Flat **100 Silver** each |
+| **Lumivara Box** | ✅ Yes | Latest **24h Market average** (default **150 Silver**) |
+| **Monster Cards** | ✅ Yes | Latest **24h Market average** (default **20,000 Silver**) |
+| **Pet & Party loot received** | ✅ Yes | Same rules as above |
+| **Mail** | ❌ No | Ignored so farming numbers stay accurate |
+| **PK** | ❌ No | Ignored |
+| **Player trades** | ❌ No | Ignored |
+| **Storage moves** | ❌ No | Ignored |
+| **Coating items** | ❌ No | Ignored |
 
-- **Only farming loot counts:** It counts items picked up while farming—by you, by your pet, or received from your party.
-- **What does NOT count:** Mail, PK, player-to-player trades, storage moves, and coating items are ignored so your farming numbers stay accurate.
-- **Monster drop materials (ETC):** Counted at the official merchant sell price **plus a 20% bonus**.
-- **Equipment drops:** Counted at a flat **100 Silver** each.
-- **Lumivara Box:** Uses the latest 24-hour average price from the in-game Market once you open that item's Market page. Until then, it defaults to **150 Silver** each.
-- **Monster Cards:** Uses the latest 24-hour average price from the in-game Market once you open that card's Market page. Until then, it defaults to **20,000 Silver** each.
+```mermaid
+flowchart TD
+    A["Item picked up while farming"] --> B{"From you, pet, or party?"}
+    B -- "No (mail, PK, trade, storage)" --> X["Ignored"]
+    B -- "Yes" --> C{"Item type?"}
+    C -- "Coating item" --> X
+    C -- "Monster material (ETC)" --> D["Merchant price + 20%"]
+    C -- "Equipment" --> E["Flat 100 Silver"]
+    C -- "Lumivara Box" --> F{"Opened in Market before?"}
+    C -- "Monster Card" --> G{"Opened in Market before?"}
+    F -- "Yes" --> H["Latest 24h Market average"]
+    F -- "No" --> I["Default 150 Silver"]
+    G -- "Yes" --> H
+    G -- "No" --> J["Default 20,000 Silver"]
+```
 
----
+> [!TIP]
+> Open any **Monster Card** or **Lumivara Box** inside the in-game Market **once**. LumiMeter remembers its latest 24-hour average price automatically for future drops.
 
-### 3. How to Install on Computer
+### 3. Quick Setup Path
 
-Works on **Chrome**, **Brave**, **Edge**, and **Firefox**.
+```mermaid
+flowchart LR
+    S1["1. Choose Device"] --> S2["PC: Chrome / Brave / Edge / Firefox"]
+    S1 --> S3["Android: Kiwi / Lemur / Firefox Nightly / Edge Canary"]
+    S1 --> S4["iPhone & iPad: Safari"]
+    S2 --> S5["2. Install free Tampermonkey"]
+    S3 --> S5
+    S4 --> S6["2. Install free Userscripts app"]
+    S5 --> S7["3. Tap 1-Click Install"]
+    S6 --> S7
+    S7 --> S8["4. Open Lumivara Online"]
+```
 
-1. **Install Tampermonkey:** Open your browser's extension store and install the free **Tampermonkey** extension.
-2. **Allow it to run:** Open your browser's **Extensions** page, find **Tampermonkey**, and turn on **Allow User Scripts** (or **Developer Mode**). Then toggle Tampermonkey **off** and back **on** once.
-3. **Install LumiMeter (1-click):** Click the direct install link below, then click **Install**:
-   - **Direct 1-click install:** [Install LumiMeter](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)
-4. **Play:** Open [https://lumivaraonline.com/](https://lumivaraonline.com/) — the Farm meter appears automatically!
+| Device | Best Browser | Free Add-on Needed |
+| :--- | :--- | :--- |
+| **Windows / Mac** | Chrome, Brave, Edge, or Firefox | **Tampermonkey** |
+| **Android** | Kiwi Browser, Lemur Browser, Firefox Nightly, or Edge Canary | **Tampermonkey** |
+| **iPhone / iPad** | Safari | **Userscripts** (App Store) |
 
----
+#### Computer Steps
+1. Install **Tampermonkey** (free) from your browser's extension store.
+2. Open your browser's **Extensions** page → **Tampermonkey** → turn on **Allow User Scripts** (or **Developer Mode**). Then toggle Tampermonkey **off** and back **on** once.
+3. Click **[Install LumiMeter (1-Click)](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)** and click **Install**.
+4. Open [https://lumivaraonline.com/](https://lumivaraonline.com/) — the Farm meter appears automatically!
 
-### 4. How to Install on Phone & Tablet
+#### Phone & Tablet Steps
+- **Android:** Open Kiwi Browser, Lemur Browser, Firefox Nightly, or Edge Canary → install **Tampermonkey** → tap **[Install LumiMeter (1-Click)](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)** → tap **Install**.
+- **iPhone & iPad:** Install **Userscripts** (free on App Store) → turn it on in **Settings → Safari → Extensions** → tap **[Install LumiMeter (1-Click)](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)** → confirm **Install**.
 
-#### Android
-Pick whichever option you prefer:
-- **Kiwi Browser or Lemur Browser:** Install **Tampermonkey** from the Chrome Web Store, then tap the [1-click install link](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js) and tap **Install**.
-- **Edge Canary or Firefox Nightly:** Install **Tampermonkey** from the browser's add-on store, then tap the [1-click install link](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js) and tap **Install**.
+### 4. 1-Click Updates
 
-#### iPhone & iPad (Safari)
-1. Install **Userscripts** (free on the App Store).
-2. Open your iPhone/iPad **Settings** → **Safari** → **Extensions**, and turn on **Userscripts**.
-3. Tap the [1-click install link](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js) and confirm **Install**.
+```mermaid
+flowchart LR
+    U1["New version released"] --> U2["Amber banner appears in Farm meter"]
+    U2 --> U3["Tap the banner"]
+    U3 --> U4["Confirm Update"]
+    U4 --> U5["Refresh game & enjoy"]
+```
 
-Open [https://lumivaraonline.com/](https://lumivaraonline.com/) and the Farm meter will appear automatically!
+> [!NOTE]
+> You never need to uninstall or reinstall manually. Whenever a new version is ready, an amber banner appears inside the Farm meter — tap it and confirm **Update**.
 
----
+### 5. Simple FAQ & Tips
 
-### 5. How to Update (1-Click)
-
-You never need to reinstall manually. Whenever a new version is released on GitHub, an **amber banner** appears inside the Farm meter letting you know an update is available. Just tap the banner and confirm **Update**.
-
----
-
-### 6. Simple FAQ & Tips
-
-- **How do I move or collapse the meter?** Drag it by its top bar to place it anywhere on your screen (works on both computer and phone). Tap the **Collapse** button whenever you want a smaller view.
-- **Can I resize it?** Yes—drag the bottom-right corner on a computer, or collapse it into a compact bar on smaller phone screens so it doesn't cover your buttons.
-- **How do I play with multiple accounts?** Use a separate browser profile for each account. That keeps each account's game session and meter stats neatly separated.
-- **Why does a Monster Card show 20,000 Silver?** LumiMeter uses 20,000 Silver as a safe default for any card you haven't checked yet. Open that card's page in the in-game Market once, and LumiMeter will switch to the latest 24-hour average price automatically.
-- **The meter didn't show up after installing.** Refresh the game page once. On a computer, double-check that **Allow User Scripts** (or **Developer Mode**) is turned on in your browser's Extensions page and that you toggled Tampermonkey off and back on once.
-
----
+- **Move or resize:** Drag the top bar to move (works on PC and phone). Drag the bottom-right corner (`◢`) to resize, or tap **`−`** to collapse it on smaller screens.
+- **Multiple accounts:** Use a separate browser profile for each account so logins and meter stats stay neatly separated.
+- **Why does a card show 20,000 Silver?** That is the safe default until you open that card's page in the in-game Market once.
+- **Meter didn't appear?** Refresh the game page once. On computer, double-check **Allow User Scripts** is enabled and toggle Tampermonkey off/on once.
 
 [Back to top](#lumimeter)
 
@@ -97,100 +140,108 @@ You never need to reinstall manually. Whenever a new version is released on GitH
 <a id="indonesia"></a>
 ## Bahasa Indonesia
 
-### 1. Apa itu LumiMeter?
+**LumiMeter** adalah pengukur hasil *farming* yang tampil sebagai kotak kecil di layar saat kamu bermain **Lumivara Online**. Semua angka tercatat otomatis secara langsung di dalam browser — tanpa aplikasi tambahan dan tanpa pengaturan rumit.
 
-**LumiMeter** adalah pengukur hasil *farming* yang tampil sebagai kotak kecil di layar saat kamu bermain **Lumivara Online**. Dengan alat ini, kamu tidak perlu menebak-nebak apakah tempat *hunting* kamu sudah cukup menguntungkan atau belum—semuanya tercatat otomatis secara langsung.
+### 1. Arti Setiap Baris
 
-Berikut informasi yang ditampilkan di dalam kotak **Farm meter**:
+| Info | Contoh | Arti Sederhana |
+| :--- | :---: | :--- |
+| **Timer** | `5:49` | Lama waktu sesi *farming* berjalan |
+| **Reset** | `Reset` | Mengatur ulang semua hitungan ke nol |
+| **Lipat** | `−` | Mengecilkan kotak agar tidak menghalangi layar |
+| **Silver** | `+27,000` / `4,633 /min` | Perkiraan total Silver *farming* dan rata-rata per menit |
+| **EXP** | `40.72M +0.42%` / `6.99M /min` | Total EXP, persentase progres level, dan EXP per menit |
+| **Damage** | `365.45M` / `1.05M /s` | Total *damage* dan rata-rata *damage* per detik |
+| **Kills** | `1,844` / `316.4 /min` | Monster yang dikalahkan dan jumlah per menit |
+| **Job EXP/min** | `0` | Rata-rata Job EXP per menit |
+| **Critical** | `66%` | Persentase serangan yang menghasilkan *critical hit* |
+| **DPS, last 10 s** | `1.10M` | Kecepatan *damage* 10 detik terakhir |
+| **Biggest hit** | `539.8K` | Serangan tunggal terbesar dalam sesi ini |
+| **Next level in** | `18 h 1 min` | Perkiraan waktu tersisa menuju level berikutnya |
 
-- **Timer** — Lama waktu sesi *farming* berjalan (dimulai otomatis saat kamu aktif).
-- **Tombol Reset & Lipat** — Tekan **Reset** untuk memulai hitungan dari nol (misalnya saat pindah map). Tekan tombol lipat untuk mengecilkan kotak agar tidak menghalangi layar.
-- **Silver & Silver/menit** — Total perkiraan pendapatan Silver dan rata-rata Silver yang didapat per menit.
-- **EXP & EXP/menit & %** — Total EXP yang didapat, rata-rata EXP per menit, dan persentase kemajuan level.
-- **Damage & DPS** — Total *damage* yang kamu berikan ke monster dan rata-rata *damage* per detik (DPS).
-- **Kills & Kills/menit** — Jumlah monster yang dikalahkan dan rata-rata monster per menit.
-- **Job EXP/menit** — Rata-rata Job EXP yang didapat per menit.
-- **Critical %** — Persentase serangan kamu yang keluar sebagai *critical hit*.
-- **DPS 10 detik terakhir** — Kecepatan *damage* kamu dalam 10 detik terakhir, cocok untuk melihat efek *skill* atau *buff*.
-- **Biggest hit** — Serangan tunggal terbesar yang pernah kamu hasilkan dalam sesi tersebut.
-- **Perkiraan naik level** — Estimasi berapa lama lagi karakter kamu naik level berdasarkan kecepatan *farming* saat ini.
+### 2. Cara Silver Dihitung
 
----
+| Sumber | Dihitung? | Nilai yang Dipakai |
+| :--- | :---: | :--- |
+| **Material monster (ETC)** | ✅ Ya | Harga jual NPC **+ bonus 20%** |
+| **Drop equipment** | ✅ Ya | Rata **100 Silver** per buah |
+| **Lumivara Box** | ✅ Ya | Rata-rata **24 jam Market** (default **150 Silver**) |
+| **Kartu Monster** | ✅ Ya | Rata-rata **24 jam Market** (default **20.000 Silver**) |
+| **Loot pet & kiriman party** | ✅ Ya | Mengikuti aturan yang sama di atas |
+| **Surat (Mail)** | ❌ Tidak | Diabaikan agar hitungan *farming* akurat |
+| **PK** | ❌ Tidak | Diabaikan |
+| **Trade pemain** | ❌ Tidak | Diabaikan |
+| **Gudang (Storage)** | ❌ Tidak | Diabaikan |
+| **Item Coating** | ❌ Tidak | Diabaikan |
 
-### 2. Bagaimana Cara LumiMeter Menghitung Silver?
+```mermaid
+flowchart TD
+    A["Item diambil saat farming"] --> B{"Dari kamu, pet, atau party?"}
+    B -- "Tidak (mail, PK, trade, gudang)" --> X["Diabaikan"]
+    B -- "Ya" --> C{"Jenis item?"}
+    C -- "Item Coating" --> X
+    C -- "Material monster (ETC)" --> D["Harga NPC + 20%"]
+    C -- "Equipment" --> E["Rata 100 Silver"]
+    C -- "Lumivara Box" --> F{"Pernah dibuka di Market?"}
+    C -- "Kartu Monster" --> G{"Pernah dibuka di Market?"}
+    F -- "Ya" --> H["Rata-rata 24 jam Market"]
+    F -- "Tidak" --> I["Default 150 Silver"]
+    G -- "Ya" --> H
+    G -- "Tidak" --> J["Default 20.000 Silver"]
+```
 
-LumiMeter dirancang agar angkanya jujur dan benar-benar mencerminkan hasil *farming* kamu:
+> [!TIP]
+> Buka halaman **Kartu Monster** atau **Lumivara Box** di Market dalam game **cukup sekali**. LumiMeter otomatis mengingat rata-rata harga 24 jam terakhirnya untuk drop berikutnya.
 
-- **Yang DIHITUNG:** Hanya item dan Silver dari hasil *farming* yang kamu ambil sendiri, diambil oleh *pet*, atau hasil pembagian *party*.
-- **Yang TIDAK dihitung:** Silver atau barang dari surat (*mail*), hasil PK, transaksi *trade* antar pemain, pengambilan dari gudang (*storage*), maupun barang *coating*.
+### 3. Cara Pasang Cepat
 
-Untuk barang yang jatuh dari monster, perkiraan nilainya dihitung sebagai berikut:
+```mermaid
+flowchart LR
+    S1["1. Pilih Perangkat"] --> S2["PC: Chrome / Brave / Edge / Firefox"]
+    S1 --> S3["Android: Kiwi / Lemur / Firefox Nightly / Edge Canary"]
+    S1 --> S4["iPhone & iPad: Safari"]
+    S2 --> S5["2. Pasang Tampermonkey gratis"]
+    S3 --> S5
+    S4 --> S6["2. Pasang aplikasi Userscripts gratis"]
+    S5 --> S7["3. Klik Pasang 1-Klik"]
+    S6 --> S7
+    S7 --> S8["4. Buka Lumivara Online"]
+```
 
-- **Material drop / ETC:** Harga jual ke NPC ditambah bonus **20%**.
-- **Equipment (senjata, zirah, aksesori, dll.):** Dihitung rata **100 Silver** per buah.
-- **Lumivara Box:** Menggunakan harga rata-rata **24 jam terakhir di Market** setelah kamu membuka halaman Market item tersebut. Sebelum kamu membukanya, nilai bawaannya adalah **150 Silver**.
-- **Kartu Monster:** Menggunakan harga rata-rata **24 jam terakhir di Market** setelah kamu membuka halaman Market kartu tersebut. Sebelum kamu membukanya, nilai bawaannya adalah **20.000 Silver**.
+| Perangkat | Browser Terbaik | Pengaya Gratis |
+| :--- | :--- | :--- |
+| **Windows / Mac** | Chrome, Brave, Edge, atau Firefox | **Tampermonkey** |
+| **Android** | Kiwi Browser, Lemur Browser, Firefox Nightly, atau Edge Canary | **Tampermonkey** |
+| **iPhone / iPad** | Safari | **Userscripts** (App Store) |
 
----
+#### Langkah Komputer
+1. Pasang **Tampermonkey** (gratis) dari toko ekstensi browser kamu.
+2. Buka halaman **Ekstensi** → **Tampermonkey** → aktifkan **Izinkan skrip pengguna** (*Allow User Scripts* / *Developer Mode*). Matikan lalu nyalakan lagi sekali jika diperlukan.
+3. Klik **[Pasang LumiMeter (1 Klik)](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)** lalu tekan **Install**.
+4. Buka [https://lumivaraonline.com/](https://lumivaraonline.com/) — kotak **Farm meter** langsung muncul!
 
-### 3. Cara Pasang di Komputer (Windows & Mac)
+#### Langkah HP & Tablet
+- **Android:** Buka Kiwi Browser, Lemur Browser, Firefox Nightly, atau Edge Canary → pasang **Tampermonkey** → klik **[Pasang LumiMeter (1 Klik)](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)** → tekan **Install**.
+- **iPhone & iPad:** Unduh **Userscripts** (gratis di App Store) → aktifkan di **Pengaturan → Safari → Ekstensi** → klik **[Pasang LumiMeter (1 Klik)](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)** → tekan **Install**.
 
-Mendukung **Chrome, Brave, Edge, dan Firefox**.
+### 4. Update Otomatis (1 Klik)
 
-1. **Pasang Tampermonkey terlebih dahulu:**
-   - Buka toko ekstensi browser kamu (Chrome Web Store untuk Chrome/Brave/Edge, atau Firefox Add-ons untuk Firefox).
-   - Cari **Tampermonkey** lalu klik **Tambahkan ke Browser** / **Install**.
-2. **Aktifkan izin tambahan (khusus Chrome / Brave / Edge):**
-   - Buka menu **Ekstensi** di browser, cari **Tampermonkey**, lalu klik **Detail**.
-   - Nyalakan opsi **Izinkan skrip pengguna** (*Allow User Scripts*) atau **Mode pengembang** (*Developer mode*) jika diminta oleh browser.
-3. **Pasang LumiMeter (1 klik):**
-   - Klik tautan ini: [Pasang LumiMeter](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)
-   - Akan muncul halaman pemasangan dari Tampermonkey. Klik tombol **Install**.
-4. **Mainkan Lumivara Online:**
-   - Buka atau segarkan (*refresh*) halaman game Lumivara Online. Kotak **Farm meter** akan langsung muncul di layar.
+```mermaid
+flowchart LR
+    U1["Versi baru dirilis"] --> U2["Muncul banner kuning di Farm meter"]
+    U2 --> U3["Ketuk banner tersebut"]
+    U3 --> U4["Konfirmasi Update"]
+    U4 --> U5["Segarkan halaman game"]
+```
 
----
+> [!NOTE]
+> Tidak perlu pasang ulang manual. Saat versi baru tersedia, banner peringatan muncul langsung di dalam kotak Farm meter — cukup klik lalu konfirmasi **Update**.
 
-### 4. Cara Pasang di HP & Tablet
+### 5. Tanya Jawab Singkat & Tips
 
-#### Android
-Gunakan browser yang mendukung ekstensi: **Kiwi Browser**, **Lemur Browser**, **Firefox Nightly**, atau **Edge Canary**.
-
-1. Buka salah satu browser di atas.
-2. Pasang ekstensi **Tampermonkey** dari toko ekstensi di dalam browser tersebut.
-3. Klik tautan pemasangan 1 klik ini: [Pasang LumiMeter](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)
-4. Tekan tombol **Install** pada layar Tampermonkey.
-5. Buka Lumivara Online di browser tersebut dan segarkan halaman.
-
-#### iPhone & iPad (Safari)
-1. Unduh aplikasi gratis **Userscripts** dari App Store.
-2. Buka **Pengaturan** iPhone/iPad → **Safari** → **Ekstensi** → **Userscripts**, lalu aktifkan.
-3. Buka aplikasi **Userscripts** sekali dan ikuti petunjuk untuk memilih folder penyimpanan.
-4. Buka Safari dan klik tautan ini: [Pasang LumiMeter](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)
-5. Tekan ikon ekstensi di bilah alamat Safari, pilih **Userscripts**, lalu tekan **Install**.
-6. Buka atau segarkan Lumivara Online di Safari.
-
----
-
-### 5. Cara Update Otomatis (1 Klik)
-
-Kamu tidak perlu mengunduh ulang secara manual setiap kali ada pembaruan.
-
-Saat versi baru LumiMeter tersedia, akan muncul pemberitahuan kecil langsung di dalam kotak **Farm meter**. Cukup klik pemberitahuan tersebut, lalu tekan tombol **Update** di layar yang terbuka. Segarkan halaman game setelahnya agar fitur terbaru langsung aktif.
-
----
-
-### 6. Tanya Jawab Singkat & Tips
-
-- **Bagaimana cara menggeser atau mengubah ukuran kotak?**
-  - **Di Komputer:** Klik dan tahan bagian atas kotak **Farm meter** untuk menggesernya ke mana saja. Tarik sudut kanan bawah kotak untuk memperbesar atau memperkecil ukurannya.
-  - **Di HP/Tablet:** Sentuh dan tahan bagian atas kotak untuk memindahkan posisi, atau lipat kotak agar tidak menutupi tombol kontrol.
-- **Apakah bisa dipakai saat bermain banyak akun sekaligus?**
-  - Bisa. Gunakan **profil browser yang terpisah** untuk setiap akun agar catatan sesi *farming* masing-masing akun tidak tercampur.
-- **Kenapa harga Kartu Monster masih tertulis 20.000 Silver?**
-  - Karena LumiMeter belum tahu harga terbaru kartu tersebut di Market. Cukup buka halaman Market untuk kartu itu sekali saja, maka LumiMeter akan otomatis menggunakan harga rata-rata 24 jam terakhir.
-
----
+- **Geser & ubah ukuran:** Tarik bagian atas kotak untuk memindahkan (bisa di PC & HP). Tarik sudut kanan bawah (`◢`) untuk ubah ukuran, atau tekan **`−`** untuk melipat kotak.
+- **Banyak akun:** Gunakan **profil browser terpisah** untuk tiap akun agar login dan catatan *farming* tidak tercampur.
+- **Kenapa kartu masih 20.000 Silver?** Itu harga bawaan sebelum kamu membuka kartu tersebut di Market sekali.
 
 [Kembali ke atas](#lumimeter)
 
@@ -199,98 +250,108 @@ Saat versi baru LumiMeter tersedia, akan muncul pemberitahuan kecil langsung di 
 <a id="thai"></a>
 ## ภาษาไทย
 
-**LumiMeter** คือตัวช่วยจับเวลาและคำนวณความคุ้มค่าในการฟาร์มสำหรับผู้เล่น **Lumivara Online** โดยจะแสดงเป็นหน้าต่างเล็ก ๆ บนหน้าจอเกมเพื่อให้คุณเห็นรายได้ ค่าประสบการณ์ และดาเมจได้ทันทีโดยไม่ต้องคำนวณเอง
+**LumiMeter** คือตัวช่วยจับเวลาและคำนวณความคุ้มค่าในการฟาร์มสำหรับผู้เล่น **Lumivara Online** แสดงเป็นหน้าต่างเล็ก ๆ บนหน้าจอเกมทันทีโดยไม่ต้องลงโปรแกรมเสริมภายนอกและไม่ต้องตั้งค่าซับซ้อน
 
----
+### 1. ความหมายของแต่ละบรรทัด
 
-### 1. LumiMeter คืออะไร และแสดงข้อมูลอะไรบ้าง
+| รายการ | ตัวอย่าง | ความหมายเข้าใจง่าย |
+| :--- | :---: | :--- |
+| **Timer** | `5:49` | ระยะเวลาที่คุณฟาร์มในรอบปัจจุบัน |
+| **Reset** | `Reset` | ล้างค่าทั้งหมดเป็นศูนย์เพื่อเริ่มรอบใหม่ |
+| **พับเก็บ** | `−` | ย่อหน้าต่างให้เล็กลงไม่บังหน้าจอ |
+| **Silver** | `+27,000` / `4,633 /min` | รายได้ Silver รวมจากการฟาร์ม และเฉลี่ยต่อนาที |
+| **EXP** | `40.72M +0.42%` / `6.99M /min` | EXP ที่ได้รับ ความคืบหน้าเลเวล % และความเร็วต่อนาที |
+| **Damage** | `365.45M` / `1.05M /s` | ดาเมจรวมที่ทำได้ และดาเมจเฉลี่ยต่อวินาที |
+| **Kills** | `1,844` / `316.4 /min` | จำนวนมอนที่กำจัดได้ และเฉลี่ยต่อนาที |
+| **Job EXP/min** | `0` | ค่าประสบการณ์อาชีพเฉลี่ยต่อนาที |
+| **Critical** | `66%` | อัตราการโจมตีติดคริติคอล |
+| **DPS, last 10 s** | `1.10M` | ดาเมจต่อวินาทีเฉลี่ยในช่วง 10 วินาทีล่าสุด |
+| **Biggest hit** | `539.8K` | ฮิตที่แรงที่สุดในรอบนี้ |
+| **Next level in** | `18 h 1 min` | เวลาโดยประมาณก่อนเลเวลอัป |
 
-เมื่อเปิดใช้งานแล้ว จะมีหน้าต่าง **Farm meter** แสดงข้อมูลสำคัญขณะฟาร์มแบบเรียลไทม์ ดังนี้:
+### 2. วิธีคำนวณ Silver
 
-- **เวลาฟาร์ม (Timer):** แสดงระยะเวลาที่คุณฟาร์มไปแล้วในรอบนั้น
-- **ปุ่มรีเซ็ตและพับเก็บ:**
-  - กดปุ่มรีเซ็ตเพื่อล้างค่าทั้งหมดและเริ่มนับรอบใหม่
-  - กดปุ่มพับเก็บเพื่อย่อหน้าต่างให้เล็กลงเมื่อต้องการพื้นที่หน้าจอเพิ่ม
-- **Silver และ Silver/นาที:** รายได้รวมที่ประเมินได้จากการฟาร์ม และค่าเฉลี่ยต่อ 1 นาที
-- **EXP และ EXP/นาที และ %:** ค่าประสบการณ์ที่ได้รับทั้งหมด ค่าเฉลี่ยต่อ 1 นาที และคิดเป็นกี่เปอร์เซ็นต์ของเลเวลปัจจุบัน
-- **Damage และ DPS:** ความเสียหายรวมที่ทำได้ และค่าเฉลี่ยดาเมจต่อวินาที
-- **Kills และ Kills/นาที:** จำนวนมอนสเตอร์ที่กำจัดได้ทั้งหมด และค่าเฉลี่ยต่อ 1 นาที
-- **Job EXP/นาที:** ค่าประสบการณ์อาชีพเฉลี่ยที่ได้รับต่อ 1 นาที
-- **Critical %:** อัตราการโจมตีติดคริติคอลคิดเป็นเปอร์เซ็นต์
-- **DPS 10 วินาทีล่าสุด:** ค่าเฉลี่ยดาเมจต่อวินาทีในช่วง 10 วินาทีที่ผ่านมา เพื่อดูพลังโจมตีในจังหวะปัจจุบัน
-- **ฮิตแรงสุด:** ตัวเลขดาเมจสูงสุดที่คุณทำได้ใน 1 การโจมตี
-- **เวลาโดยประมาณก่อนเลเวลอัป:** ประมาณการเวลาที่เหลืออยู่ก่อนที่จะเลเวลอัปหากฟาร์มด้วยความเร็วเท่าเดิม
+| ที่มาของไอเทม | นับไหม? | ราคาที่ใช้คำนวณ |
+| :--- | :---: | :--- |
+| **วัตถุดิบมอน (ETC)** | ✅ นับ | ราคาขายร้าน NPC **+ โบนัส 20%** |
+| **อุปกรณ์สวมใส่** | ✅ นับ | เหมาชิ้นละ **100 Silver** |
+| **Lumivara Box** | ✅ นับ | **เฉลี่ย 24 ชม. จากตลาด** (ค่าเริ่มต้น **150 Silver**) |
+| **การ์ดมอนสเตอร์** | ✅ นับ | **เฉลี่ย 24 ชม. จากตลาด** (ค่าเริ่มต้น **20,000 Silver**) |
+| **ของสัตว์เลี้ยง & ปาร์ตี้ที่ได้รับ** | ✅ นับ | ใช้กฎเดียวกับด้านบน |
+| **จดหมาย (Mail)** | ❌ ไม่นับ | ไม่นำมารวมเพื่อความแม่นยำ |
+| **PK** | ❌ ไม่นับ | ไม่นำมารวม |
+| **แลกเปลี่ยน (Trade)** | ❌ ไม่นับ | ไม่นำมารวม |
+| **คลังเก็บของ (Storage)** | ❌ ไม่นับ | ไม่นำมารวม |
+| **ยาเคลือบ (Coating)** | ❌ ไม่นับ | ไม่นำมารวม |
 
----
+```mermaid
+flowchart TD
+    A["เก็บไอเทมขณะฟาร์ม"] --> B{"เก็บเอง สัตว์เลี้ยง หรือปาร์ตี้?"}
+    B -- "ไม่ใช่ (จดหมาย, PK, เทรด, คลัง)" --> X["ไม่นับ"]
+    B -- "ใช่" --> C{"ประเภทไอเทม?"}
+    C -- "ยาเคลือบ (Coating)" --> X
+    C -- "วัตถุดิบมอน (ETC)" --> D["ราคาขาย NPC + 20%"]
+    C -- "อุปกรณ์สวมใส่" --> E["เหมา 100 Silver"]
+    C -- "Lumivara Box" --> F{"เคยเปิดดูในตลาดไหม?"}
+    C -- "การ์ดมอนสเตอร์" --> G{"เคยเปิดดูในตลาดไหม?"}
+    F -- "เคย" --> H["เฉลี่ย 24 ชม. จากตลาด"]
+    F -- "ยังไม่เคย" --> I["ค่าเริ่มต้น 150 Silver"]
+    G -- "เคย" --> H
+    G -- "ยังไม่เคย" --> J["ค่าเริ่มต้น 20,000 Silver"]
+```
 
-### 2. วิธีคำนวณ Silver แบบเข้าใจง่าย
+> [!TIP]
+> เพียงเปิดดูหน้า **การ์ดมอนสเตอร์** หรือ **Lumivara Box** ในตลาดภายในเกม **1 ครั้ง** ระบบจะจดจำราคาเฉลี่ย 24 ชั่วโมงล่าสุดไปคำนวณให้โดยอัตโนมัติ
 
-เพื่อให้ตัวเลขรายได้ใกล้เคียงกับการฟาร์มจริงมากที่สุด LumiMeter จึงคิดคำนวณดังนี้:
+### 3. วิธีติดตั้งอย่างรวดเร็ว
 
-- **นับเฉพาะของที่เก็บได้จากการฟาร์มเท่านั้น:** รวมถึงของที่ตัวละครเก็บเอง ของที่สัตว์เลี้ยงเก็บให้ และของที่ได้รับจากปาร์ตี้
-- **ไม่นับของจากช่องทางอื่น:** ระบบจะไม่นับไอเทมหรือเงินที่ได้จากจดหมาย (Mail), การฆ่าผู้เล่น (PK), การแลกเปลี่ยน (Trade), การเบิกจากคลัง รวมถึงยาเคลือบอาวุธหรือเกราะ (Coating)
-- **วัตถุดิบดรอปทั่วไป (ETC):** คิดตามราคาขายให้ร้าน NPC บวกโบนัสเพิ่มอีก **20%**
-- **อุปกรณ์สวมใส่:** คิดราคาเหมาชิ้นละ **100 Silver**
-- **Lumivara Box:** คิดตามราคาเฉลี่ย 24 ชั่วโมงจากตลาดในเกม เมื่อคุณเคยเปิดดูหน้าราคากล่องนั้นในตลาด (หากยังไม่เคยเปิดดู ระบบจะใช้ค่าเริ่มต้นที่ **150 Silver**)
-- **การ์ดมอนสเตอร์:** คิดตามราคาเฉลี่ย 24 ชั่วโมงจากตลาดในเกม เมื่อคุณเคยเปิดดูหน้าการ์ดใบนั้นในตลาด (หากยังไม่เคยเปิดดู ระบบจะใช้ค่าเริ่มต้นที่ **20,000 Silver**)
+```mermaid
+flowchart LR
+    S1["1. เลือกอุปกรณ์"] --> S2["คอม: Chrome / Brave / Edge / Firefox"]
+    S1 --> S3["Android: Kiwi / Lemur / Firefox Nightly / Edge Canary"]
+    S1 --> S4["iPhone & iPad: Safari"]
+    S2 --> S5["2. ติดตั้ง Tampermonkey ฟรี"]
+    S3 --> S5
+    S4 --> S6["2. ติดตั้งแอป Userscripts ฟรี"]
+    S5 --> S7["3. กดลิงก์ติดตั้งคลิกเดียว"]
+    S6 --> S7
+    S7 --> S8["4. เปิดเกม Lumivara Online"]
+```
 
----
+| อุปกรณ์ | เบราว์เซอร์ที่แนะนำ | ส่วนเสริมฟรี |
+| :--- | :--- | :--- |
+| **Windows / Mac** | Chrome, Brave, Edge หรือ Firefox | **Tampermonkey** |
+| **Android** | Kiwi Browser, Lemur Browser, Firefox Nightly หรือ Edge Canary | **Tampermonkey** |
+| **iPhone / iPad** | Safari | **Userscripts** (App Store) |
 
-### 3. วิธีติดตั้งบนคอมพิวเตอร์ (Chrome, Brave, Edge, Firefox)
+#### สำหรับคอมพิวเตอร์
+1. ติดตั้งส่วนเสริม **Tampermonkey** (ฟรี) จากร้านค้าส่วนเสริมของเบราว์เซอร์
+2. ไปที่หน้าจัดการส่วนเสริม → **Tampermonkey** → เปิด **อนุญาตสคริปต์ผู้ใช้ (Allow User Scripts)** หากมีให้เปิด แล้วปิด-เปิดสวิตช์ Tampermonkey 1 ครั้ง
+3. กด **[ติดตั้ง LumiMeter (คลิกเดียว)](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)** แล้วกด **Install**
+4. เปิด [https://lumivaraonline.com/](https://lumivaraonline.com/) หน้าต่าง **Farm meter** จะแสดงขึ้นทันที!
 
-ทำตามขั้นตอนด้านล่างเพียงครั้งเดียว ใช้เวลาไม่ถึง 2 นาที:
+#### สำหรับมือถือและแท็บเล็ต
+- **Android:** เปิด Kiwi Browser, Lemur Browser, Firefox Nightly หรือ Edge Canary → ติดตั้ง **Tampermonkey** → กด **[ติดตั้ง LumiMeter (คลิกเดียว)](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)** → กด **Install**
+- **iPhone / iPad:** ดาวน์โหลดแอป **Userscripts** (ฟรี) → เปิดใน **การตั้งค่า → Safari → ส่วนขยาย** → กด **[ติดตั้ง LumiMeter (คลิกเดียว)](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)** → ยืนยันติดตั้ง
 
-1. เปิดเบราว์เซอร์ที่คุณใช้เล่นเกม (**Chrome**, **Brave**, **Edge** หรือ **Firefox**)
-2. ติดตั้งส่วนเสริม **Tampermonkey** (ฟรี) จากร้านค้าส่วนเสริมของเบราว์เซอร์ของคุณ
-3. *(สำหรับ Chrome, Brave และ Edge)* ไปที่หน้าจัดการส่วนเสริมของเบราว์เซอร์ กดรายละเอียดของ **Tampermonkey** แล้วเปิดสวิตช์ **อนุญาตสคริปต์ผู้ใช้ (Allow User Scripts)** หากมีตัวเลือกนี้แสดงขึ้นมา
-4. กดลิงก์ติดตั้งคลิกเดียวนี้เพื่อเพิ่ม LumiMeter:
-   [ติดตั้ง LumiMeter (คลิกเดียว)](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)
-5. หน้าต่างของ Tampermonkey จะเปิดขึ้นมา ให้กดปุ่ม **Install** (ติดตั้ง)
-6. กลับไปที่หน้าเกม **Lumivara Online** แล้วกดรีเฟรชหน้าเว็บ 1 ครั้ง หน้าต่าง **Farm meter** จะแสดงขึ้นมาทันที
+### 4. อัปเดตอัตโนมัติในคลิกเดียว
 
----
+```mermaid
+flowchart LR
+    U1["มีเวอร์ชันใหม่"] --> U2["ขึ้นแถบสีส้มใน Farm meter"]
+    U2 --> U3["กดที่แถบแจ้งเตือน"]
+    U3 --> U4["กดยืนยัน Update"]
+    U4 --> U5["รีเฟรชหน้าเกม"]
+```
 
-### 4. วิธีติดตั้งบนมือถือและแท็บเล็ต
+> [!NOTE]
+> ไม่ต้องลบแล้วลงใหม่เอง เมื่อมีเวอร์ชันใหม่จะขึ้นแถบสีส้มภายในกล่อง Farm meter กดแล้วกด **Update** ได้เลย
 
-#### Android (Kiwi Browser / Lemur Browser / Firefox Nightly / Edge Canary)
-1. ดาวน์โหลดและติดตั้งเบราว์เซอร์ที่รองรับส่วนเสริม เช่น **Kiwi Browser**, **Lemur Browser**, **Firefox Nightly** หรือ **Edge Canary** จาก Play Store
-2. เปิดเบราว์เซอร์นั้น แล้วติดตั้งส่วนเสริม **Tampermonkey** (ฟรี) จากร้านค้าส่วนเสริม
-3. กดลิงก์ติดตั้งคลิกเดียวนี้ในเบราว์เซอร์เดียวกัน:
-   [ติดตั้ง LumiMeter (คลิกเดียว)](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)
-4. กดปุ่ม **Install** (ติดตั้ง) เพื่อยืนยัน
-5. เปิดเกม **Lumivara Online** ผ่านเบราว์เซอร์นั้นแล้วรีเฟรชหน้าเว็บ 1 ครั้ง
+### 5. คำถามที่พบบ่อย & เคล็ดลับ
 
-#### iPhone / iPad (Safari + แอป Userscripts ฟรี)
-1. ดาวน์โหลดแอป **Userscripts** (ฟรี) จาก App Store
-2. ไปที่ **การตั้งค่า (Settings)** ของเครื่อง > **แอป (Apps)** > **Safari** > **ส่วนขยาย (Extensions)** > **Userscripts** แล้วเปิดใช้งานพร้อมอนุญาตให้เข้าถึงเว็บไซต์เกม
-3. เปิด **Safari** แล้วกดลิงก์ติดตั้งนี้:
-   [ติดตั้ง LumiMeter (คลิกเดียว)](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)
-4. ทำตามข้อความบนหน้าจอเพื่อบันทึกและกดยืนยันการติดตั้งในแอป **Userscripts**
-5. กลับไปเปิดหน้าเกม **Lumivara Online** ใน Safari แล้วรีเฟรชหน้าเว็บ 1 ครั้ง
-
----
-
-### 5. วิธีอัปเดตอัตโนมัติในคลิกเดียว
-
-คุณไม่ต้องคอยลบแล้วลงใหม่เอง เมื่อมีเวอร์ชันใหม่ปล่อยออกมา:
-
-1. จะมี **แถบแจ้งเตือนสีส้ม** ปรากฏขึ้นภายในกล่อง **Farm meter** บนหน้าจอเกม
-2. กดที่แถบแจ้งเตือนสีส้มนั้นได้เลย
-3. กดยืนยัน **Update** (อัปเดต) ในหน้าต่างที่เด้งขึ้นมา
-4. รีเฟรชหน้าเกม 1 ครั้งก็พร้อมใช้งานเวอร์ชันล่าสุดทันที
-
----
-
-### 6. คำถามที่พบบ่อยและเคล็ดลับ
-
-- **ย้ายตำแหน่งหรือปรับขนาดหน้าต่างได้ไหม?**
-  ได้ครับ บนคอมพิวเตอร์สามารถใช้เมาส์ลากแถบด้านบนของกล่องเพื่อย้ายไปวางมุมที่ถนัด และลากมุมล่างขวาเพื่อปรับขนาดได้ ส่วนบนมือถือหรือแท็บเล็ตสามารถใช้นิ้วแตะค้างที่แถบด้านบนแล้วลากย้าย หรือกดปุ่มพับเก็บเพื่อให้ไม่บังหน้าจอตอนต่อสู้
-- **เล่นหลายบัญชีพร้อมกันต้องทำอย่างไร?**
-  แนะนำให้สร้าง **โปรไฟล์เบราว์เซอร์แยก** สำหรับแต่ละบัญชี แล้วติดตั้ง LumiMeter ในแต่ละโปรไฟล์ เพื่อให้สถิติการฟาร์มและข้อมูลของแต่ละตัวละครแยกออกจากกันอย่างชัดเจน ไม่ปนกัน
-- **ทำไมการ์ดมอนสเตอร์ยังแสดงราคา 20,000 Silver?**
-  20,000 Silver คือค่าเริ่มต้นที่ระบบตั้งไว้ก่อนที่คุณจะเคยตรวจสอบราคาจริง เพียงแค่คุณเปิดดูหน้าการ์ดใบนั้นในตลาดภายในเกม 1 ครั้ง LumiMeter จะจดจำราคาเฉลี่ย 24 ชั่วโมงล่าสุดมาใช้คำนวณให้โดยอัตโนมัติ (หลักการเดียวกันกับ Lumivara Box ที่เริ่มจากค่าเริ่มต้น 150 Silver)
-
----
+- **ย้าย/ปรับขนาด:** ลากแถบด้านบนเพื่อย้าย (ได้ทั้งคอมและมือถือ) ลากมุมล่างขวา (`◢`) เพื่อปรับขนาด หรือกด **`−`** เพื่อพับเก็บ
+- **เล่นหลายบัญชี:** ใช้ **โปรไฟล์เบราว์เซอร์แยก** สำหรับแต่ละบัญชีเพื่อให้ข้อมูลแยกกันชัดเจน
+- **ทำไมการ์ดยังแสดง 20,000 Silver?** เป็นค่าเริ่มต้นจนกว่าคุณจะเปิดดูหน้าการ์ดนั้นในตลาด 1 ครั้ง
 
 [กลับไปด้านบน](#lumimeter)
 
@@ -299,99 +360,107 @@ Saat versi baru LumiMeter tersedia, akan muncul pemberitahuan kecil langsung di 
 <a id="chinese"></a>
 ## 中文
 
-### 1. LumiMeter 是什么？
+**LumiMeter** 是一款专为 **Lumivara Online** 玩家打造的悬浮刷怪统计面板。它直接在浏览器中实时显示你的收益与输出效率，无需安装额外软件，也不用进行复杂设置。
 
-**LumiMeter** 是一款专为 **Lumivara Online** 玩家制作的悬浮刷怪统计面板。它会自动显示在游戏画面上方，帮你实时记录刷怪收益与战斗表现，无需任何技术基础就能轻松使用。
+### 1. 各项数据说明
 
-面板会显示以下数据：
+| 项目 | 示例 | 通俗说明 |
+| :--- | :---: | :--- |
+| **Timer** | `5:49` | 本次刷怪已经持续的时间 |
+| **Reset** | `Reset` | 一键清零，开始新一轮统计 |
+| **折叠按钮** | `−` | 折叠成小条，不遮挡游戏画面 |
+| **Silver** | `+27,000` / `4,633 /min` | 估算总刷怪 Silver 与每分钟收益 |
+| **EXP** | `40.72M +0.42%` / `6.99M /min` | 累计经验、等级进度百分比与每分钟经验 |
+| **Damage** | `365.45M` / `1.05M /s` | 累计总伤害与平均每秒伤害 |
+| **Kills** | `1,844` / `316.4 /min` | 击败怪物总数与每分钟击杀数 |
+| **Job EXP/min** | `0` | 每分钟获得的职业经验 |
+| **Critical** | `66%` | 暴击率 |
+| **DPS, last 10 s** | `1.10M` | 最近 10 秒内的实时秒伤 |
+| **Biggest hit** | `539.8K` | 本次最高单次伤害 |
+| **Next level in** | `18 h 1 min` | 按当前速度预计升级所需时间 |
 
-- **计时器**：记录本次刷怪已经持续了多长时间，方便按小时或分钟对比效率。
-- **重置与折叠按钮**：随时一键清零重新统计，或者把面板折叠成一个小条，不挡住游戏视野。
-- **Silver 与 Silver/分钟**：累计刷怪掉落的估算总 Silver，以及每分钟平均能赚多少 Silver。
-- **EXP 与 EXP/分钟（含百分比）**：本次获得的经验值、每分钟经验效率，以及当前等级的进度百分比。
-- **伤害与每秒伤害（DPS）**：你造成的总伤害与平均每秒伤害。
-- **击杀数与击杀/分钟**：总共击败了多少只怪物，以及每分钟的击杀速度。
-- **职业经验/分钟**：你的职业经验（Job EXP）获取速度。
-- **暴击率**：你的攻击触发暴击的比例。
-- **近10秒秒伤**：最近 10 秒内的实时输出速度，方便你在换技能、换装备或清怪时立刻看到变化。
-- **最高单次伤害**：本次统计中你打出的最高一次伤害数字。
-- **预计升级时间**：按照你当前的刷怪速度，还需要多久才能升到下一级。
+### 2. Silver 计算规则
 
----
+| 来源 | 是否计入 | 计算价格 |
+| :--- | :---: | :--- |
+| **怪物素材（ETC）** | ✅ 计入 | 商店售价 **+ 20% 加成** |
+| **装备掉落** | ✅ 计入 | 固定每件 **100 Silver** |
+| **Lumivara Box** | ✅ 计入 | **近 24 小时市场均价**（默认 **150 Silver**） |
+| **怪物卡片** | ✅ 计入 | **近 24 小时市场均价**（默认 **20,000 Silver**） |
+| **宠物与队伍分配掉落** | ✅ 计入 | 按上方相同规则计算 |
+| **邮件（Mail）** | ❌ 不计入 | 排除非刷怪收入 |
+| **PK** | ❌ 不计入 | 排除 |
+| **玩家交易** | ❌ 不计入 | 排除 |
+| **仓库存取** | ❌ 不计入 | 排除 |
+| **附魔涂层（Coating）** | ❌ 不计入 | 排除 |
 
-### 2. Silver 是怎么计算的？
+```mermaid
+flowchart TD
+    A["刷怪拾取掉落物"] --> B{"自己、宠物或队伍分配?"}
+    B -- "否 (邮件、PK、交易、仓库)" --> X["不计入"]
+    B -- "是" --> C{"物品类型?"}
+    C -- "附魔涂层 (Coating)" --> X
+    C -- "怪物素材 (ETC)" --> D["商店售价 + 20%"]
+    C -- "装备" --> E["固定 100 Silver"]
+    C -- "Lumivara Box" --> F{"是否在市场查看过?"}
+    C -- "怪物卡片" --> G{"是否在市场查看过?"}
+    F -- "是" --> H["近 24 小时市场均价"]
+    F -- "否" --> I["默认 150 Silver"]
+    G -- "是" --> H
+    G -- "否" --> J["默认 20,000 Silver"]
+```
 
-为了让你看到的收益更真实、更贴近刷怪本身，LumiMeter 只统计**刷怪拾取的掉落物**：
+> [!TIP]
+> 只要在游戏市场中打开过某个 **怪物卡片** 或 **Lumivara Box** 一次，LumiMeter 就会自动记住它最近 24 小时的市场均价。
 
-- **计入范围**：你自己拾取的掉落物、宠物自动拾取的掉落物、以及组队时通过队伍分配获得的掉落物。
-- **不计入范围**：邮件领取、PK 所得、玩家交易、仓库存取，以及附魔涂层（Coating）。
+### 3. 快速安装流程
 
-不同类型掉落物的估算规则如下：
+```mermaid
+flowchart LR
+    S1["1. 选择设备"] --> S2["电脑: Chrome / Brave / Edge / Firefox"]
+    S1 --> S3["安卓: Kiwi / Lemur / Firefox Nightly / Edge Canary"]
+    S1 --> S4["iPhone 与 iPad: Safari"]
+    S2 --> S5["2. 安装免费 Tampermonkey"]
+    S3 --> S5
+    S4 --> S6["2. 安装免费 Userscripts 应用"]
+    S5 --> S7["3. 点击一键安装链接"]
+    S6 --> S7
+    S7 --> S8["4. 打开 Lumivara Online"]
+```
 
-- **怪物素材（ETC）**：按商店售价 **+ 20% 加成**计算。
-- **装备掉落**：固定按每件 **100 Silver** 计算。
-- **Lumivara Box**：当你在游戏市场里查看过该宝箱价格后，会采用最近 24 小时的市场均价；如果你还没查看过，默认按 **150 Silver** 计算。
-- **怪物卡片**：当你在游戏市场里查看过该卡片价格后，会采用最近 24 小时的市场均价；如果你还没查看过，默认按 **20,000 Silver** 计算。
+| 设备 | 推荐浏览器 | 所需免费插件/应用 |
+| :--- | :--- | :--- |
+| **Windows / Mac** | Chrome、Brave、Edge 或 Firefox | **Tampermonkey** |
+| **Android（安卓）** | Kiwi Browser、Lemur Browser、Firefox Nightly 或 Edge Canary | **Tampermonkey** |
+| **iPhone / iPad** | Safari | **Userscripts**（App Store） |
 
----
+#### 电脑端步骤
+1. 在浏览器扩展商店安装免费的 **Tampermonkey**（油猴）。
+2. 在扩展管理页面打开 **允许用户脚本** 权限（如浏览器提示），并重新开关一次 Tampermonkey。
+3. 点击 **[一键安装 LumiMeter](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)**，再点击 **Install**。
+4. 打开 [https://lumivaraonline.com/](https://lumivaraonline.com/)，面板就会自动出现！
 
-### 3. 电脑端安装步骤（Chrome、Brave、Edge、Firefox）
+#### 手机与平板步骤
+- **Android：** 使用 Kiwi Browser、Lemur Browser、Firefox Nightly 或 Edge Canary → 安装 **Tampermonkey** → 点击 **[一键安装 LumiMeter](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)** → 点击 **Install**。
+- **iPhone / iPad：** 在 App Store 下载免费 **Userscripts** → 前往 **设置 → Safari 浏览器 → 扩展** 启用 → 打开 **[一键安装 LumiMeter](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)** 并确认安装。
 
-1. 打开浏览器，前往扩展商店安装免费的 **Tampermonkey**（油猴）扩展程序：
-   - **Chrome / Brave / Edge**：在 Chrome 应用商店搜索 **Tampermonkey** 并添加到浏览器。
-   - **Firefox**：在 Firefox 附加组件商店搜索 **Tampermonkey** 并添加到浏览器。
-2. 安装完成后，如果浏览器是 Chrome、Brave 或 Edge，请打开扩展管理页面，找到 Tampermonkey，打开 **允许用户脚本** 开关（部分浏览器会提示你启用该权限，照着点开即可）。
-3. 点击下方的一键安装链接：
-   - [点击一键安装 LumiMeter](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)
-4. 浏览器会打开安装确认页面，点击 **安装（Install）** 即可。
-5. 打开或刷新 Lumivara Online 游戏页面，LumiMeter 面板就会自动出现。
+### 4. 一键自动更新
 
----
+```mermaid
+flowchart LR
+    U1["发布新版本"] --> U2["面板出现橙色提示条"]
+    U2 --> U3["点击提示条"]
+    U3 --> U4["确认更新"]
+    U4 --> U5["刷新游戏页面"]
+```
 
-### 4. 手机与平板安装步骤
+> [!NOTE]
+> 无需手动重装。有新版本时，Farm meter 面板内会出现橙色提示条，点击并确认 **Update** 即可。
 
-#### Android（安卓）
+### 5. 常见问题与小技巧
 
-你可以使用支持安装扩展的手机浏览器，推荐以下任意一款：
-
-- **Kiwi Browser**
-- **Lemur Browser**
-- **Firefox Nightly**
-- **Edge Canary**
-
-安装步骤：
-
-1. 在上述浏览器中安装 **Tampermonkey** 扩展。
-2. 在浏览器里打开一键安装链接：[点击一键安装 LumiMeter](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)
-3. 点击页面上的 **安装（Install）** 确认按钮。
-4. 打开或刷新 Lumivara Online 游戏页面即可使用。
-
-#### iPhone / iPad（iOS）
-
-1. 在 App Store 下载并安装免费的 **Userscripts** 应用。
-2. 打开手机 **设置** → **Safari 浏览器** → **扩展**，启用 **Userscripts**，并允许它访问网页。
-3. 使用 Safari 打开一键安装链接：[点击一键安装 LumiMeter](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)
-4. 按照屏幕提示点击添加并保存。
-5. 回到 Safari 打开或刷新 Lumivara Online，LumiMeter 就会自动显示。
-
----
-
-### 5. 一键自动更新
-
-你不需要手动卸载重装！当 LumiMeter 发布新版本时，**Farm meter 面板顶部会出现一条更新提示条**。
-
-只需点击提示条，在弹出的页面中点击确认更新，然后刷新游戏页面，就能用上最新版本。
-
----
-
-### 6. 常见问题与小技巧
-
-- **如何移动和调整面板大小？**
-  - **电脑端**：按住面板顶部标题栏拖动即可移动位置；拖动面板边缘或右下角可以调整大小。
-  - **手机/平板端**：用手指按住标题栏拖动即可挪到不挡按钮的位置；如果觉得面板太大，可以点折叠按钮收起，需要看数据时再展开。
-- **多开账号怎么办？**
-  - 如果你同时玩多个账号，建议为每个账号创建一个**独立的浏览器个人资料（Profile）**。这样每个账号的刷怪统计和面板位置都会分开保存，互不干扰。
-- **为什么我没在市场查过的卡片默认显示 20,000 Silver？**
-  - 市场价格会随时波动。在你在游戏市场亲眼查看过某张卡片的价格之前，LumiMeter 不会去猜它的实时价格，而是先用一个统一的 **20,000 Silver** 作为默认参考值。只要你去市场查过一次该卡片，面板就会自动改用它最近 24 小时的市场均价，统计就会更准确。
+- **移动与缩放：** 拖动标题栏即可移动位置（电脑和手机都支持）；拖动右下角（`◢`）可调整大小；点击 **`−`** 可折叠收起。
+- **多开账号：** 为每个账号创建独立的浏览器个人资料，数据与登录状态互不干扰。
+- **为何卡片显示 20,000 Silver？** 这是你去市场查看该卡片前的默认参考值，查看一次后即自动改用 24 小时均价。
 
 [返回顶部](#lumimeter)
