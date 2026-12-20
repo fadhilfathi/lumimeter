@@ -4,7 +4,7 @@
 
 # LumiMeter
 
-[![Version](https://img.shields.io/badge/Version-1.0.0-e6be6a?style=for-the-badge)](https://github.com/fadhilfathi/lumimeter/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/badge/Version-1.0.1-e6be6a?style=for-the-badge)](https://github.com/fadhilfathi/lumimeter/releases/tag/v1.0.1)
 [![Platforms](https://img.shields.io/badge/Devices-PC_%26_Phone-4a90d9?style=for-the-badge)](#english)
 [![Install](https://img.shields.io/badge/Install-1--Click_Install-2ea44f?style=for-the-badge)](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)
 
