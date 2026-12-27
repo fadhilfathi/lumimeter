@@ -4,7 +4,7 @@
 
 # LumiMeter
 
-[![Version](https://img.shields.io/badge/Version-1.0.3-e6be6a?style=for-the-badge)](https://github.com/fadhilfathi/lumimeter/releases/tag/v1.0.3)
+[![Version](https://img.shields.io/badge/Version-1.0.6-e6be6a?style=for-the-badge)](https://github.com/fadhilfathi/lumimeter/releases/tag/v1.0.6)
 [![Platforms](https://img.shields.io/badge/Devices-PC_%26_Phone-4a90d9?style=for-the-badge)](#english)
 [![Install](https://img.shields.io/badge/Install-1--Click_Install-2ea44f?style=for-the-badge)](https://github.com/fadhilfathi/lumimeter/releases/latest/download/lumimeter.user.js)
 
@@ -41,7 +41,7 @@ Live Farm meter overlay for **Lumivara Online** — works on **PC & Phone browse
 | **Silver** | `+27,000` / `4,633 /min` | Total estimated farming Silver and rate per minute |
 | **EXP** | `40.72M +0.42%` / `6.99M /min` | Experience gained, level progress %, and speed per minute |
 | **Damage** | `365.45M` / `1.05M /s` | Total damage dealt and average damage per second |
-| **Kills** | `1,844` / `316.4 /min` | Monsters defeated and kills per minute |
+| **Kills** | `1,844` / `316.4 /min` | Your solo kills only (excludes party-member kills) and kills per minute |
 | **Job EXP/min** | `0` | Job experience earned per minute |
 | **Critical** | `66%` | How often your attacks land as critical hits |
 | **DPS, last 10 s** | `1.10M` | Your recent damage speed over the last 10 seconds |
@@ -53,7 +53,7 @@ Live Farm meter overlay for **Lumivara Online** — works on **PC & Phone browse
 | Source | Counted? | Value Used |
 | :--- | :---: | :--- |
 | **Monster materials (ETC)** | ✅ Yes | Merchant sell price **+ 20% bonus** |
-| **Equipment drops** | ✅ Yes | Flat **100 Silver** each |
+| **Equipment drops** | ✅ Yes | Flat **25 Silver** each |
 | **Lumivara Box** | ✅ Yes | Latest **24h Market average** (default **150 Silver**) |
 | **Monster Cards** | ✅ Yes | Latest **24h Market average** (default **20,000 Silver**) |
 | **Pet & Party loot received** | ✅ Yes | Same rules as above |
@@ -70,7 +70,7 @@ flowchart TD
     B -- "Yes" --> C{"Item type?"}
     C -- "Coating item" --> X
     C -- "Monster material (ETC)" --> D["Merchant price + 20%"]
-    C -- "Equipment" --> E["Flat 100 Silver"]
+    C -- "Equipment" --> E["Flat 25 Silver"]
     C -- "Lumivara Box" --> F{"Opened in Market before?"}
     C -- "Monster Card" --> G{"Opened in Market before?"}
     F -- "Yes" --> H["Latest 24h Market average"]
@@ -124,11 +124,11 @@ flowchart LR
 ```
 
 > [!NOTE]
-> You never need to uninstall or reinstall manually. Whenever a new version is ready, an amber banner appears inside the Farm meter — tap it and confirm **Update**.
+> You never need to uninstall or reinstall manually. LumiMeter checks for updates every 10 minutes — when a new version is out, counting pauses and an amber banner appears inside the Farm meter. Tap it and confirm **Update** to resume.
 
 ### 5. Simple FAQ & Tips
 
-- **Move or resize:** Drag the top bar to move (works on PC and phone). Drag the bottom-right corner (`◢`) to resize, or tap **`−`** to collapse it on smaller screens.
+- **Move or resize:** Drag the top bar to move (works on PC and phone). Drag the bottom-right corner (`◢`) to resize, or tap **`−`** to collapse it on smaller screens. The box locks to its nearest corner so maximizing or resizing the window keeps it in place.
 - **Multiple accounts:** Use a separate browser profile for each account so logins and meter stats stay neatly separated.
 - **Why does a card show 20,000 Silver?** That is the safe default until you open that card's page in the in-game Market once.
 - **Meter didn't appear?** Refresh the game page once. On computer, double-check **Allow User Scripts** is enabled and toggle Tampermonkey off/on once.
@@ -152,7 +152,7 @@ flowchart LR
 | **Silver** | `+27,000` / `4,633 /min` | Perkiraan total Silver *farming* dan rata-rata per menit |
 | **EXP** | `40.72M +0.42%` / `6.99M /min` | Total EXP, persentase progres level, dan EXP per menit |
 | **Damage** | `365.45M` / `1.05M /s` | Total *damage* dan rata-rata *damage* per detik |
-| **Kills** | `1,844` / `316.4 /min` | Monster yang dikalahkan dan jumlah per menit |
+| **Kills** | `1,844` / `316.4 /min` | Hanya *kill* solo milikmu (tidak termasuk *party*) dan jumlah per menit |
 | **Job EXP/min** | `0` | Rata-rata Job EXP per menit |
 | **Critical** | `66%` | Persentase serangan yang menghasilkan *critical hit* |
 | **DPS, last 10 s** | `1.10M` | Kecepatan *damage* 10 detik terakhir |
@@ -164,7 +164,7 @@ flowchart LR
 | Sumber | Dihitung? | Nilai yang Dipakai |
 | :--- | :---: | :--- |
 | **Material monster (ETC)** | ✅ Ya | Harga jual NPC **+ bonus 20%** |
-| **Drop equipment** | ✅ Ya | Rata **100 Silver** per buah |
+| **Drop equipment** | ✅ Ya | Rata **25 Silver** per buah |
 | **Lumivara Box** | ✅ Ya | Rata-rata **24 jam Market** (default **150 Silver**) |
 | **Kartu Monster** | ✅ Ya | Rata-rata **24 jam Market** (default **20.000 Silver**) |
 | **Loot pet & kiriman party** | ✅ Ya | Mengikuti aturan yang sama di atas |
@@ -181,7 +181,7 @@ flowchart TD
     B -- "Ya" --> C{"Jenis item?"}
     C -- "Item Coating" --> X
     C -- "Material monster (ETC)" --> D["Harga NPC + 20%"]
-    C -- "Equipment" --> E["Rata 100 Silver"]
+    C -- "Equipment" --> E["Rata 25 Silver"]
     C -- "Lumivara Box" --> F{"Pernah dibuka di Market?"}
     C -- "Kartu Monster" --> G{"Pernah dibuka di Market?"}
     F -- "Ya" --> H["Rata-rata 24 jam Market"]
@@ -235,11 +235,11 @@ flowchart LR
 ```
 
 > [!NOTE]
-> Tidak perlu pasang ulang manual. Saat versi baru tersedia, banner peringatan muncul langsung di dalam kotak Farm meter — cukup klik lalu konfirmasi **Update**.
+> Tidak perlu pasang ulang manual. LumiMeter memeriksa pembaruan setiap 10 menit — saat versi baru tersedia, hitungan berhenti sementara dan banner kuning muncul di dalam kotak Farm meter. Ketuk lalu konfirmasi **Update** untuk melanjutkan.
 
 ### 5. Tanya Jawab Singkat & Tips
 
-- **Geser & ubah ukuran:** Tarik bagian atas kotak untuk memindahkan (bisa di PC & HP). Tarik sudut kanan bawah (`◢`) untuk ubah ukuran, atau tekan **`−`** untuk melipat kotak.
+- **Geser & ubah ukuran:** Tarik bagian atas kotak untuk memindahkan (bisa di PC & HP). Tarik sudut kanan bawah (`◢`) untuk ubah ukuran, atau tekan **`−`** untuk melipat kotak. Posisi kotak otomatis terkunci ke sudut terdekat agar tidak bergeser saat jendela diperbesar.
 - **Banyak akun:** Gunakan **profil browser terpisah** untuk tiap akun agar login dan catatan *farming* tidak tercampur.
 - **Kenapa kartu masih 20.000 Silver?** Itu harga bawaan sebelum kamu membuka kartu tersebut di Market sekali.
 
@@ -262,7 +262,7 @@ flowchart LR
 | **Silver** | `+27,000` / `4,633 /min` | รายได้ Silver รวมจากการฟาร์ม และเฉลี่ยต่อนาที |
 | **EXP** | `40.72M +0.42%` / `6.99M /min` | EXP ที่ได้รับ ความคืบหน้าเลเวล % และความเร็วต่อนาที |
 | **Damage** | `365.45M` / `1.05M /s` | ดาเมจรวมที่ทำได้ และดาเมจเฉลี่ยต่อวินาที |
-| **Kills** | `1,844` / `316.4 /min` | จำนวนมอนที่กำจัดได้ และเฉลี่ยต่อนาที |
+| **Kills** | `1,844` / `316.4 /min` | นับเฉพาะมอนที่คุณฆ่าเอง (ไม่รวมของปาร์ตี้) และเฉลี่ยต่อนาที |
 | **Job EXP/min** | `0` | ค่าประสบการณ์อาชีพเฉลี่ยต่อนาที |
 | **Critical** | `66%` | อัตราการโจมตีติดคริติคอล |
 | **DPS, last 10 s** | `1.10M` | ดาเมจต่อวินาทีเฉลี่ยในช่วง 10 วินาทีล่าสุด |
@@ -274,7 +274,7 @@ flowchart LR
 | ที่มาของไอเทม | นับไหม? | ราคาที่ใช้คำนวณ |
 | :--- | :---: | :--- |
 | **วัตถุดิบมอน (ETC)** | ✅ นับ | ราคาขายร้าน NPC **+ โบนัส 20%** |
-| **อุปกรณ์สวมใส่** | ✅ นับ | เหมาชิ้นละ **100 Silver** |
+| **อุปกรณ์สวมใส่** | ✅ นับ | เหมาชิ้นละ **25 Silver** |
 | **Lumivara Box** | ✅ นับ | **เฉลี่ย 24 ชม. จากตลาด** (ค่าเริ่มต้น **150 Silver**) |
 | **การ์ดมอนสเตอร์** | ✅ นับ | **เฉลี่ย 24 ชม. จากตลาด** (ค่าเริ่มต้น **20,000 Silver**) |
 | **ของสัตว์เลี้ยง & ปาร์ตี้ที่ได้รับ** | ✅ นับ | ใช้กฎเดียวกับด้านบน |
@@ -291,7 +291,7 @@ flowchart TD
     B -- "ใช่" --> C{"ประเภทไอเทม?"}
     C -- "ยาเคลือบ (Coating)" --> X
     C -- "วัตถุดิบมอน (ETC)" --> D["ราคาขาย NPC + 20%"]
-    C -- "อุปกรณ์สวมใส่" --> E["เหมา 100 Silver"]
+    C -- "อุปกรณ์สวมใส่" --> E["เหมา 25 Silver"]
     C -- "Lumivara Box" --> F{"เคยเปิดดูในตลาดไหม?"}
     C -- "การ์ดมอนสเตอร์" --> G{"เคยเปิดดูในตลาดไหม?"}
     F -- "เคย" --> H["เฉลี่ย 24 ชม. จากตลาด"]
@@ -345,11 +345,11 @@ flowchart LR
 ```
 
 > [!NOTE]
-> ไม่ต้องลบแล้วลงใหม่เอง เมื่อมีเวอร์ชันใหม่จะขึ้นแถบสีส้มภายในกล่อง Farm meter กดแล้วกด **Update** ได้เลย
+> ไม่ต้องลบแล้วลงใหม่เอง LumiMeter ตรวจสอบอัปเดตทุก 10 นาที — เมื่อมีเวอร์ชันใหม่ การนับจะหยุดชั่วคราวและแถบสีส้มจะขึ้นในกล่อง Farm meter กดแล้วกด **Update** เพื่อใช้งานต่อได้เลย
 
 ### 5. คำถามที่พบบ่อย & เคล็ดลับ
 
-- **ย้าย/ปรับขนาด:** ลากแถบด้านบนเพื่อย้าย (ได้ทั้งคอมและมือถือ) ลากมุมล่างขวา (`◢`) เพื่อปรับขนาด หรือกด **`−`** เพื่อพับเก็บ
+- **ย้าย/ปรับขนาด:** ลากแถบด้านบนเพื่อย้าย (ได้ทั้งคอมและมือถือ) ลากมุมล่างขวา (`◢`) เพื่อปรับขนาด หรือกด **`−`** เพื่อพับเก็บ กล่องจะยึดกับมุมที่ใกล้ที่สุดอัตโนมัติ ทำให้ไม่เลื่อนหลุดตอนขยายหน้าต่างเกม
 - **เล่นหลายบัญชี:** ใช้ **โปรไฟล์เบราว์เซอร์แยก** สำหรับแต่ละบัญชีเพื่อให้ข้อมูลแยกกันชัดเจน
 - **ทำไมการ์ดยังแสดง 20,000 Silver?** เป็นค่าเริ่มต้นจนกว่าคุณจะเปิดดูหน้าการ์ดนั้นในตลาด 1 ครั้ง
 
@@ -372,7 +372,7 @@ flowchart LR
 | **Silver** | `+27,000` / `4,633 /min` | 估算总刷怪 Silver 与每分钟收益 |
 | **EXP** | `40.72M +0.42%` / `6.99M /min` | 累计经验、等级进度百分比与每分钟经验 |
 | **Damage** | `365.45M` / `1.05M /s` | 累计总伤害与平均每秒伤害 |
-| **Kills** | `1,844` / `316.4 /min` | 击败怪物总数与每分钟击杀数 |
+| **Kills** | `1,844` / `316.4 /min` | 仅统计你个人的单人击杀（不含队友）与每分钟击杀数 |
 | **Job EXP/min** | `0` | 每分钟获得的职业经验 |
 | **Critical** | `66%` | 暴击率 |
 | **DPS, last 10 s** | `1.10M` | 最近 10 秒内的实时秒伤 |
@@ -384,7 +384,7 @@ flowchart LR
 | 来源 | 是否计入 | 计算价格 |
 | :--- | :---: | :--- |
 | **怪物素材（ETC）** | ✅ 计入 | 商店售价 **+ 20% 加成** |
-| **装备掉落** | ✅ 计入 | 固定每件 **100 Silver** |
+| **装备掉落** | ✅ 计入 | 固定每件 **25 Silver** |
 | **Lumivara Box** | ✅ 计入 | **近 24 小时市场均价**（默认 **150 Silver**） |
 | **怪物卡片** | ✅ 计入 | **近 24 小时市场均价**（默认 **20,000 Silver**） |
 | **宠物与队伍分配掉落** | ✅ 计入 | 按上方相同规则计算 |
@@ -401,7 +401,7 @@ flowchart TD
     B -- "是" --> C{"物品类型?"}
     C -- "附魔涂层 (Coating)" --> X
     C -- "怪物素材 (ETC)" --> D["商店售价 + 20%"]
-    C -- "装备" --> E["固定 100 Silver"]
+    C -- "装备" --> E["固定 25 Silver"]
     C -- "Lumivara Box" --> F{"是否在市场查看过?"}
     C -- "怪物卡片" --> G{"是否在市场查看过?"}
     F -- "是" --> H["近 24 小时市场均价"]
@@ -455,11 +455,11 @@ flowchart LR
 ```
 
 > [!NOTE]
-> 无需手动重装。有新版本时，Farm meter 面板内会出现橙色提示条，点击并确认 **Update** 即可。
+> 无需手动重装。LumiMeter 每 10 分钟检查一次更新 — 有新版本时，统计会暂停并在 Farm meter 面板内出现橙色提示条，点击并确认 **Update** 即可恢复使用。
 
 ### 5. 常见问题与小技巧
 
-- **移动与缩放：** 拖动标题栏即可移动位置（电脑和手机都支持）；拖动右下角（`◢`）可调整大小；点击 **`−`** 可折叠收起。
+- **移动与缩放：** 拖动标题栏即可移动位置（电脑和手机都支持）；拖动右下角（`◢`）可调整大小；点击 **`−`** 可折叠收起。面板会自动锚定最近的角落，最大化或调整窗口大小时不会跑位。
 - **多开账号：** 为每个账号创建独立的浏览器个人资料，数据与登录状态互不干扰。
 - **为何卡片显示 20,000 Silver？** 这是你去市场查看该卡片前的默认参考值，查看一次后即自动改用 24 小时均价。
 
